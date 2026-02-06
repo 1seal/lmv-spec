@@ -146,8 +146,35 @@ invariant_lifecycle:
     appeal_rate_threshold: 0.10
 ```
 
+## adaptive layer hooks (v0.2)
+
+the following hooks are optional. the v0.1 lifecycle works standalone without them.
+
+### experimental → staging canary
+
+invariants entering "experimental" may be routed through the staging canary protocol for iterative variant selection. this replaces the single-pass warn-only period with dark/light zone cycles.
+
+when enabled: proposals enter staging canary dark zone instead of (or in addition to) warn-only experimental.
+
+### active → invariant evolution
+
+invariants in "active" state are monitored by invariant evolution for fitness tracking. low-fitness invariants are flagged for variant generation or deprecation.
+
+when enabled: fitness < flag_threshold triggers review or staging canary entry.
+
+### review triggers → adaptive review
+
+deprecation, promotion, and review transitions may be triggered by adaptive review based on external events (CVEs, incidents, near-miss spikes) in addition to the existing quarterly cadence.
+
+when enabled: event-triggered review can accelerate the quarterly review cycle for affected invariants.
+
 ## relationship to other protocols
 
 - appeal and resolution: high appeal rate may trigger invariant review
 - error cost framework: informs fp/fn thresholds for promotion criteria
 - degraded mode: invariant bugs may cause evaluation failures
+- invariant evolution: fitness tracking feeds into promotion/deprecation decisions (v0.2)
+- staging canary: iterative variant selection during experimental phase (v0.2)
+- adaptive review: event-driven review cadence supplements quarterly review (v0.2)
+- active resolution: post-incident learning may trigger invariant review or deprecation (v0.2)
+- near-miss cache: threshold adjustments affect active invariant sensitivity (v0.2)

@@ -100,3 +100,6 @@ if override granted:
 - degraded mode: handles failures during evaluation; appeal handles disputes after evaluation
 - invariant lifecycle: if appeal reveals rule bug, feeds into invariant update process
 - error cost framework: high appeal rate may indicate threshold miscalibration
+- near-miss cache: overrides with evidence are registered as near-miss events for threshold adjustment (v0.2)
+- active resolution: incident disposition provides context for appeal decisions (v0.2)
+- invariant evolution: high appeal rate signals low fitness, may trigger variant generation (v0.2)

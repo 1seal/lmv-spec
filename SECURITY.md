@@ -6,7 +6,7 @@ all security research follows coordinated vulnerability disclosure (cvd).
 
 ## reporting a vulnerability
 
-if you find a security issue in 1seal:
+if you find a security issue in 1seal (including issues in the LMV specification):
 
 1. do not open a public GitHub issue
 2. email: security@1seal.org
@@ -26,7 +26,7 @@ if you find a security issue in 1seal:
 ## scope
 
 this policy covers:
-- 1seal specifications and protocols
+- the LMV specification and protocols
 - documentation that could lead to security issues
 
 out of scope:

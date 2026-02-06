@@ -123,3 +123,5 @@ if override used:
 - appeal and resolution: handles false positives after the fact; degraded mode handles failures during evaluation
 - error cost framework: informs which default mode is appropriate for a domain
 - invariant lifecycle: invariant bugs may cause evaluation failures; lifecycle process addresses root cause
+- active resolution: during incidents, degraded mode thresholds may shift conservative; active resolution restores baseline after clearance (v0.2)
+- adaptive review: degraded mode events may trigger accelerated review of affected invariants (v0.2)

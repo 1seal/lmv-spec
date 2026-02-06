@@ -2,9 +2,9 @@
 
 ## scope
 
-this document defines what 1seal protects against and what it does not protect against.
+this document defines what LMV protects against and what it does not protect against.
 
-## what 1seal protects against
+## what LMV protects against
 
 ### payload substitution
 
@@ -15,7 +15,7 @@ examples:
 - transaction parameters modified in memory
 - config file replaced before deployment
 
-how 1seal helps: verifies payload against invariants before signing proceeds.
+how LMV helps: verifies payload against invariants before signing proceeds.
 
 ### look-alike attacks
 
@@ -26,7 +26,7 @@ examples:
 - typosquatting (similar domain names)
 - homoglyph substitution (unicode lookalikes)
 
-how 1seal helps: similarity checks against known-good allowlists.
+how LMV helps: similarity checks against known-good allowlists.
 
 ### policy drift
 
@@ -37,7 +37,7 @@ examples:
 - permissions expanded
 - thresholds lowered
 
-how 1seal helps: invariants encode expected policy state; drift detected at verification.
+how LMV helps: invariants encode expected policy state; drift detected at verification.
 
 ### context injection
 
@@ -48,7 +48,7 @@ examples:
 - environment variable manipulation
 - metadata tampering
 
-how 1seal helps: invariants verify context integrity alongside payload.
+how LMV helps: invariants verify context integrity alongside payload.
 
 ### parameter tampering
 
@@ -59,19 +59,19 @@ examples:
 - recipient modified
 - timestamp backdated
 
-how 1seal helps: invariants check parameter values against expected ranges and allowlists.
+how LMV helps: invariants check parameter values against expected ranges and allowlists.
 
-## what 1seal does not protect against
+## what LMV does not protect against
 
 ### compromised signing key
 
-if the signing key itself is compromised, 1seal cannot help. the attacker can sign anything.
+if the signing key itself is compromised, LMV cannot help. the attacker can sign anything.
 
 mitigation: hsm/kms, key rotation, access controls.
 
 ### root-level system compromise
 
-if the system running 1seal is fully compromised at root level, the attacker can bypass or modify verification.
+if the system running LMV is fully compromised at root level, the attacker can bypass or modify verification.
 
 mitigation: system hardening, integrity monitoring, secure boot.
 
@@ -83,13 +83,13 @@ mitigation: access controls, separation of duties, audit logging.
 
 ### blockchain consensus attacks
 
-1seal operates before signing. it does not protect against attacks at the consensus layer (51% attacks, finality issues, etc).
+LMV operates before signing. it does not protect against attacks at the consensus layer (51% attacks, finality issues, etc).
 
 mitigation: protocol-level security, finality assumptions.
 
 ### smart contract logic bugs
 
-1seal verifies that what you're signing matches intent. it does not verify that the smart contract you're interacting with is safe.
+LMV verifies that what you're signing matches intent. it does not verify that the smart contract you're interacting with is safe.
 
 mitigation: smart contract audit, formal verification.
 
@@ -97,7 +97,7 @@ mitigation: smart contract audit, formal verification.
 
 ### signing infrastructure is not compromised
 
-we assume the signing key and signing process are secure. 1seal is a pre-signing check, not a replacement for signing security.
+we assume the signing key and signing process are secure. LMV is a pre-signing check, not a replacement for signing security.
 
 ### invariants are correctly defined
 
@@ -105,11 +105,11 @@ we assume invariants accurately represent intended policy. misconfigured invaria
 
 ### operator is not the adversary
 
-we assume the operator configuring 1seal is acting in good faith. malicious operators can configure permissive invariants.
+we assume the operator configuring LMV is acting in good faith. malicious operators can configure permissive invariants.
 
 ### local environment is not fully compromised
 
-we assume the environment running 1seal has basic integrity. full root compromise can bypass any local verification.
+we assume the environment running LMV has basic integrity. full root compromise can bypass any local verification.
 
 ## adversary model
 
@@ -124,7 +124,7 @@ we assume the environment running 1seal has basic integrity. full root compromis
 ### adversary cannot
 
 - compromise the signing key (that's out of scope)
-- modify 1seal verification logic (if integrity is maintained)
+- modify LMV verification logic (if integrity is maintained)
 - bypass mandatory audit logging (if logging infrastructure is intact)
 - override without trace (if audit is functioning)
 
@@ -132,8 +132,8 @@ we assume the environment running 1seal has basic integrity. full root compromis
 
 given this threat model:
 
-1. 1seal focuses on semantic verification, not key protection
+1. LMV focuses on semantic verification, not key protection
 2. invariants must be carefully designed to match actual threats
 3. audit logging is mandatory and immutable where possible
 4. degraded mode and appeal protocols exist because false positives are expected
-5. 1seal complements existing security layers, not replaces them
+5. LMV complements existing security layers, not replaces them

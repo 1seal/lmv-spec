@@ -196,3 +196,8 @@ error_cost:
 - degraded mode: error cost informs default fail-open vs fail-closed
 - appeal and resolution: high c_fp domains need faster appeal paths
 - invariant lifecycle: promotion criteria use error cost for fp threshold
+- invariant evolution: provides C_fp/C_fn weights for fitness calculation (v0.2)
+- staging canary: provides C_fp/C_fn for variant cost evaluation (v0.2)
+- near-miss cache: receives adjusted thresholds from near-miss events (v0.2)
+- active resolution: threshold values restored to pre-incident baseline after clearance (v0.2)
+- adaptive review: threshold review triggered by events or FP rate spikes (v0.2)
