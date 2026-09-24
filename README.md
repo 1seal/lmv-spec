@@ -11,15 +11,17 @@ LMV defines operational protocols for:
 
 originally developed by 1seal. reference overview: https://1seal.org/protocols/
 
+[Current project status](https://1seal.org/status/): public/private boundaries and current availability. This draft specification is not a product release.
+
 ## contents
 
-- `docs/THREAT_MODEL.md`
-- `docs/NON_GOALS.md`
-- `docs/protocols/DEGRADED_MODE.md`
-- `docs/protocols/APPEAL_RESOLUTION.md`
-- `docs/protocols/INVARIANT_LIFECYCLE.md`
-- `docs/protocols/ERROR_COST_FRAMEWORK.md`
+- [Threat model](docs/THREAT_MODEL.md)
+- [Non-goals](docs/NON_GOALS.md)
+- [Degraded-mode handling](docs/protocols/DEGRADED_MODE.md)
+- [Appeal and resolution](docs/protocols/APPEAL_RESOLUTION.md)
+- [Invariant lifecycle](docs/protocols/INVARIANT_LIFECYCLE.md)
+- [Error-cost framework](docs/protocols/ERROR_COST_FRAMEWORK.md)
 
 ## security
 
-security reporting: see `SECURITY.md`.
+security reporting: see [SECURITY.md](SECURITY.md).
